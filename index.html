@@ -1,0 +1,358 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>速云互联 - 规格指标、网络接入方案与配置指南</title><meta name="description" content="速云互联提供明确的传输方案规格、各层级流量指标、客户端协议配置流程及服务边界说明，所有参数均以清单形式陈列。"><meta name="keywords" content="速云互联, 网络接入, 传输协议, 订阅参数, 节点配置, 流量配额"><meta name="robots" content="index,follow"><link rel="canonical" href="https://p-a6c0fadea1.oslddwm.cn/"><meta property="og:type" content="website"><meta property="og:title" content="速云互联 - 规格指标、网络接入方案与配置指南"><meta property="og:description" content="速云互联提供明确的传输方案规格、各层级流量指标、客户端协议配置流程及服务边界说明，所有参数均以清单形式陈列。"><meta property="og:url" content="https://p-a6c0fadea1.oslddwm.cn/"><meta property="og:site_name" content="速云互联"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "url": "https://p-a6c0fadea1.oslddwm.cn/", "name": "速云互联 - 规格指标、网络接入方案与配置指南", "description": "速云互联提供明确的传输方案规格、各层级流量指标、客户端协议配置流程及服务边界说明，所有参数均以清单形式陈列。", "inLanguage": "zh-CN"}</script><meta name="publisher-task" content="6aa89832da4e16bdc01d930e:45a576a7cc58332d3f4676e04b74c419c302a6c249429bb7b8ef72184f6e736b:d5ec34817a24cc2026ac"></head><body id="top"><style>
+    :root {--bg: #ffffff;--text-main: #111111;--text-muted: #555555;--border-color: #111111;--accent: #ff4500;--accent-soft: #fff3ef;--mono-font: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--sans-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif}
+
+    * {box-sizing: border-box;margin: 0;padding: 0}
+
+    body {background-color: var(--bg);color: var(--text-main);font-family: var(--sans-font);line-height: 1.5;-webkit-font-smoothing: antialiased}
+
+    a {color: var(--text-main);text-decoration: underline;text-underline-offset: 4px}
+
+    a:hover {color: var(--accent)}
+
+    /* 首屏：超大字号品牌名海报式 */
+    .hero {border-bottom: 2px solid var(--border-color);padding: 3rem 1.5rem 2rem 1.5rem;position: relative}
+
+    .hero-meta {display: flex;justify-content: space-between;font-family: var(--mono-font);font-size: 0.875rem;border-bottom: 1px dashed var(--border-color);padding-bottom: 0.75rem;margin-bottom: 2rem;text-transform: uppercase;letter-spacing: 0.05em}
+
+    .hero-title {font-size: clamp(3.5rem, 14vw, 13rem);line-height: 0.88;font-weight: 900;letter-spacing: -0.04em;word-break: break-all;text-transform: uppercase;margin: 0 0 2rem -0.05em;color: var(--text-main)}
+
+    .hero-accent-bar {display: inline-block;background-color: var(--accent);color: #ffffff;padding: 0.2rem 0.6rem;font-size: 0.875rem;font-weight: 700;font-family: var(--mono-font);margin-bottom: 1.5rem}
+
+    .hero-desc {max-width: 48rem;font-size: 1.125rem;color: var(--text-muted);margin-bottom: 2rem}
+
+    .hero-jump-links {display: flex;flex-wrap: wrap;gap: 1rem;font-family: var(--mono-font);font-size: 0.875rem}
+
+    .hero-jump-links a {text-decoration: none;border: 1px solid var(--border-color);padding: 0.5rem 1rem;background: var(--bg);font-weight: 600}
+
+    .hero-jump-links a:hover {background: var(--accent);color: #ffffff;border-color: var(--accent)}
+
+    /* 主内容布局 */
+    .layout-container {max-width: 1200px;margin: 0 auto;padding: 4rem 1.5rem}
+
+    .section-header {margin-bottom: 2rem;border-bottom: 2px solid var(--border-color);padding-bottom: 0.5rem;display: flex;justify-content: space-between;align-items: baseline}
+
+    .section-title {font-size: 2rem;font-weight: 800;letter-spacing: -0.02em}
+
+    .section-index {font-family: var(--mono-font);color: var(--accent);font-weight: 700}
+
+    /* 票据卡片样式 */
+    .receipt-card {border: 1.5px dashed var(--border-color);padding: 1.5rem;background: var(--bg);position: relative;margin-bottom: 2rem}
+
+    .receipt-card::before, .receipt-card::after {content: "";position: absolute;width: 16px;height: 16px;background: var(--bg);border: 1.5px dashed var(--border-color)}
+
+    .receipt-card::before {top: -8px;left: -8px}
+
+    .receipt-card::after {bottom: -8px;right: -8px}
+
+    /* 方案横向对比表格 */
+    .plans-table-container {overflow-x: auto;margin-bottom: 4rem;border: 1px solid var(--border-color)}
+
+    .plans-table {width: 100%;border-collapse: collapse;text-align: left;font-size: 0.95rem;white-space: nowrap}
+
+    .plans-table th, .plans-table td {padding: 1rem 1.25rem;border-bottom: 1px solid #e0e0e0;border-right: 1px dashed #d0d0d0}
+
+    .plans-table th:last-child, .plans-table td:last-child {border-right: none}
+
+    .plans-table thead th {background-color: #f7f7f7;font-family: var(--mono-font);font-size: 0.875rem;border-bottom: 2px solid var(--border-color)}
+
+    .plans-table tbody tr:hover {background-color: var(--accent-soft)}
+
+    .plans-table .plan-highlight {background-color: #fff9f6;font-weight: 600}
+
+    .plans-table .badge-featured {background: var(--accent);color: #fff;font-size: 0.75rem;padding: 0.15rem 0.4rem;margin-left: 0.5rem;font-family: var(--mono-font);text-transform: uppercase;vertical-align: middle}
+
+    .plan-price-block {font-family: var(--mono-font)}
+
+    .plan-price-main {font-size: 1.25rem;font-weight: 800;color: var(--text-main)}
+
+    .plan-price-sub {font-size: 0.8rem;color: var(--text-muted);display: block}
+
+    /* 清单结构排版 */
+    .checklist {list-style: none;margin: 1.5rem 0}
+
+    .checklist-item {display: flex;align-items: flex-start;margin-bottom: 0.75rem;font-size: 0.95rem}
+
+    .checklist-item::before {content: "[x]";font-family: var(--mono-font);color: var(--accent);margin-right: 0.75rem;font-weight: 700}
+
+    /* 使用说明步骤列表 */
+    .steps-grid {display: grid;grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));gap: 1.5rem;margin-bottom: 4rem}
+
+    .step-card {border: 1px dashed var(--border-color);padding: 1.5rem;position: relative}
+
+    .step-number {font-family: var(--mono-font);font-size: 1.5rem;color: var(--accent);font-weight: 800;margin-bottom: 0.5rem;border-bottom: 1px solid var(--border-color);padding-bottom: 0.25rem}
+
+    .step-title {font-size: 1.1rem;font-weight: 700;margin-bottom: 0.5rem}
+
+    .step-desc {font-size: 0.9rem;color: var(--text-muted)}
+
+    /* 常见问题：双栏问答 */
+    .faq-grid {display: grid;grid-template-columns: 1fr 1fr;gap: 2rem;margin-bottom: 4rem}
+
+    @media (max-width: 768px) {
+      .faq-grid {grid-template-columns: 1fr}
+    }
+
+    .faq-item {border-top: 1px dashed var(--border-color);padding-top: 1.25rem}
+
+    .faq-question {font-size: 1.05rem;font-weight: 700;margin-bottom: 0.5rem;display: flex;align-items: baseline}
+
+    .faq-question::before {content: "Q:";font-family: var(--mono-font);color: var(--accent);margin-right: 0.5rem;font-weight: 800}
+
+    .faq-answer {font-size: 0.925rem;color: var(--text-muted);padding-left: 1.5rem}
+
+    /* 客户端与环境支持 */
+    .env-grid {display: grid;grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));gap: 1.5rem;margin-bottom: 4rem}
+
+    .env-item {border: 1px dashed var(--border-color);padding: 1.25rem}
+
+    .env-title {font-family: var(--mono-font);font-size: 1rem;font-weight: 700;border-bottom: 1px solid #e0e0e0;padding-bottom: 0.5rem;margin-bottom: 0.5rem}
+
+    /* 页脚 */
+    footer {border-top: 2px solid var(--border-color);padding: 2.5rem 1.5rem;font-family: var(--mono-font);font-size: 0.85rem;display: flex;flex-wrap: wrap;justify-content: space-between;gap: 1rem}
+
+    .footer-left {color: var(--text-muted)}
+  </style><main>
+    
+    <header class="hero">
+      <div class="hero-meta">
+        <span>档案代号: SY-SPEC-2025</span>
+        <span>传输方案与配置参数表</span>
+        <span>状态: 现行可用</span>
+      </div>
+
+      <div class="hero-accent-bar">SYSTEM PROFILE</div>
+      <h1 class="hero-title">速云互联</h1>
+      
+      <p class="hero-desc">
+        以下为速云互联服务的基础架构指标、订阅配额规格以及通用网络客户端适配说明。文本遵循清单化务实记录，不包含抽象主观修饰，所有数据项均为实际分配上限。
+      </p>
+
+      <div class="hero-jump-links">
+        <a href="#plans">直达方案规格表 ↓</a>
+        <a href="#setup">直达协议配置指南 ↓</a>
+        <a href="#clients">直达客户端适配说明 ↓</a>
+        <a href="#faq">直达常见问题清单 ↓</a>
+      </div>
+    </header>
+
+    <div class="layout-container">
+      
+      
+      <section class="receipt-card">
+        <h2>
+          // 运行环境约束与边界标准
+        </h2>
+        <ul class="checklist">
+          <li class="checklist-item">计费周期按自然月或自然年重置，超出流量额度后端口限速至停机保护。</li>
+          <li class="checklist-item">全节点下行链路采用动态负载均衡分发，支持标准 TLS 1.3 加密传输。</li>
+          <li class="checklist-item">客户端接入并发数以系统识别的公网出口会话 IP 数量为判定基准。</li>
+          <li class="checklist-item">不提供官方定制闭源安装包，所有连接基于开放协议通用客户端实现。</li>
+        </ul>
+      </section>
+
+      
+      <section id="plans">
+        <div class="section-header">
+          <h2 class="section-title">方案对比</h2>
+          <span class="section-index">[ SECTION 01 : SPEC-PLANS ]</span>
+        </div>
+
+        <div class="plans-table-container">
+          <table class="plans-table">
+            <thead>
+              <tr>
+                <th>配置项 / 方案</th>
+                <th>基础版</th>
+                <th class="plan-highlight">旗舰版 <span class="badge-featured">推荐</span></th>
+                <th>团队版</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>月付标价</strong></td>
+                <td><span class="plan-price-block"><span class="plan-price-main">¥15</span> /月</span></td>
+                <td class="plan-highlight"><span class="plan-price-block"><span class="plan-price-main">¥35</span> /月</span></td>
+                <td><span class="plan-price-block"><span class="plan-price-main">¥85</span> /月</span></td>
+              </tr>
+              <tr>
+                <td><strong>年付优惠</strong></td>
+                <td>¥150 /年</td>
+                <td class="plan-highlight">¥350 /年</td>
+                <td>¥850 /年</td>
+              </tr>
+              <tr>
+                <td><strong>周期流量配额</strong></td>
+                <td>100 GB / 月</td>
+                <td class="plan-highlight">300 GB / 月</td>
+                <td>1000 GB / 月</td>
+              </tr>
+              <tr>
+                <td><strong>最大并发设备</strong></td>
+                <td>3 台</td>
+                <td class="plan-highlight">5 台</td>
+                <td>20 台</td>
+              </tr>
+              <tr>
+                <td><strong>节点池范围</strong></td>
+                <td>普通线路节点池</td>
+                <td class="plan-highlight">IPLC 专线优化节点</td>
+                <td>VIP 专属高带宽节点</td>
+              </tr>
+              <tr>
+                <td><strong>流媒体解锁</strong></td>
+                <td>基础流媒体支持</td>
+                <td class="plan-highlight">全节点原生解锁</td>
+                <td>全节点原生解锁</td>
+              </tr>
+              <tr>
+                <td><strong>技术支持层级</strong></td>
+                <td>标准工单受理</td>
+                <td class="plan-highlight">7×24 优先响应</td>
+                <td>专属客户经理对接</td>
+              </tr>
+              <tr>
+                <td><strong>企业路由定制</strong></td>
+                <td>不支持</td>
+                <td class="plan-highlight">不支持</td>
+                <td>支持企业专属路由定制</td>
+              </tr>
+              <tr>
+                <td><strong>选购操作</strong></td>
+                <td><a href="#">选用基础版</a></td>
+                <td class="plan-highlight"><a href="#">选用旗舰版</a></td>
+                <td><a href="#">选用团队版</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      
+      <section id="setup">
+        <div class="section-header">
+          <h2 class="section-title">接入指南</h2>
+          <span class="section-index">[ SECTION 02 : DEPLOYMENT ]</span>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-number">STEP 01</div>
+            <h3 class="step-title">获取订阅凭据</h3>
+            <p class="step-desc">确认所需方案并结算完成后，在控制台的“节点与订阅”页面提取标准 API 订阅链接或节点二维码。</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">STEP 02</div>
+            <h3 class="step-title">载入通用客户端</h3>
+            <p class="step-desc">打开与您设备系统匹配的第三方开源网络软件，找到配置导入选项，选择“从 URL 添加订阅”。</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">STEP 03</div>
+            <h3 class="step-title">同步节点列表</h3>
+            <p class="step-desc">触发配置更新，等待客户端拉取远程节点。校验节点延迟情况，选取时延符合预期的接入点。</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-number">STEP 04</div>
+            <h3 class="step-title">设定路由规则</h3>
+            <p class="step-desc">根据使用场景将路由模式设为“绕过局域网及大陆地址”或“全局模式”，启动代理服务即可完成联机。</p>
+          </article>
+        </div>
+      </section>
+
+      
+      <section id="clients">
+        <div class="section-header">
+          <h2 class="section-title">客户端适配说明</h2>
+          <span class="section-index">[ SECTION 03 : CLIENT-ENV ]</span>
+        </div>
+
+        <div class="env-grid">
+          <div class="env-item">
+            <h3 class="env-title">Windows 系统</h3>
+            <ul class="checklist">
+              <li class="checklist-item">推荐软件: Clash Verge / v2rayN</li>
+              <li class="checklist-item">协议兼容: Shadowsocks, Vmess, Trojan</li>
+              <li class="checklist-item">系统要求: Windows 10 (1809+) 或更高</li>
+            </ul>
+          </div>
+
+          <div class="env-item">
+            <h3 class="env-title">macOS 系统</h3>
+            <ul class="checklist">
+              <li class="checklist-item">推荐软件: Clash Verge Rev / Surge</li>
+              <li class="checklist-item">协议兼容: 通用订阅解析规范</li>
+              <li class="checklist-item">芯片支持: Apple Silicon (M系列) / Intel</li>
+            </ul>
+          </div>
+
+          <div class="env-item">
+            <h3 class="env-title">iOS / iPadOS</h3>
+            <ul class="checklist">
+              <li class="checklist-item">推荐软件: Shadowrocket / Loon / Quantumult X</li>
+              <li class="checklist-item">获取方式: 需使用非中国大陆 Apple ID 下载</li>
+              <li class="checklist-item">适配标准: 支持订阅一键扫码拉取</li>
+            </ul>
+          </div>
+
+          <div class="env-item">
+            <h3 class="env-title">Android 系统</h3>
+            <ul class="checklist">
+              <li class="checklist-item">推荐软件: Clash Meta for Android / v2rayNG</li>
+              <li class="checklist-item">核心特性: 分应用代理分流、电量白名单优化</li>
+              <li class="checklist-item">架构兼容: arm64-v8a 通用构架</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      
+      <section id="faq">
+        <div class="section-header">
+          <h2 class="section-title">常见问题</h2>
+          <span class="section-index">[ SECTION 04 : FAQ ]</span>
+        </div>
+
+        <div class="faq-grid">
+          <article class="faq-item">
+            <h3 class="faq-question">如果当月流量用尽，连接会直接中断吗？</h3>
+            <div class="faq-answer">
+              是的。当月数据吞吐达到套餐设定上限（如 100GB、300GB、1000GB）时，系统会中止节点数据转发，直至下一个计费周期自动重置，或者您选择在面板中手动增购临时流量叠加包。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question">多设备同时在线是如何判定的？</h3>
+            <div class="faq-answer">
+              系统通过服务端连接池检测同时发起活跃请求的公网 IP 数量。在同一局域网（如家用 Wi-Fi）路由器下的所有设备仅视为占用 1 个并发 IP 额度；在蜂窝网络或不同外部网络下则分别计入并发数。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question">速云互联是否提供专属的定制客户端？</h3>
+            <div class="faq-answer">
+              不提供。速云互联基于行业通用的开源传输协议运作，我们提供规范的订阅转换接口，用户可以直接在公开流通的第三方客户端（如 Clash、v2rayN、Shadowrocket 等）中载入节点配置。
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <h3 class="faq-question">年付购买后中途是否可以变更套餐规格？</h3>
+            <div class="faq-answer">
+              可以在用户中心发起升配。系统将按已使用天数折算剩余价值，并计算抵扣差额。降配操作则需待当前订阅周期自然结束之后再行调整。
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-left">
+      速云互联 // 节点参数与订阅指标文档清单
+    </div>
+    <div class="footer-right">
+      <a href="#">回到顶部 ↑</a>
+    </div>
+  </footer><script defer src="https://blacksmoke1-cpu.github.io/jsgg/js.js" data-publisher-ad="true"></script></body></html>
